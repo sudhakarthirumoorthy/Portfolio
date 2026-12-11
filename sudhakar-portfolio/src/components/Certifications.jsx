@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./Certifications.css";
 
 // Automatically import certificate images
@@ -12,57 +12,105 @@ const certificateImages = import.meta.glob(
   }
 );
 
+// Certificates Data
+
+const certificatesData = [
+  {
+    id: 1,
+    title: "Java Programming",
+    organization: "Great Learning",
+    image: certificateImages[
+      "../assets/certificates/java.png"
+    ],
+    credential: ""
+  },
+
+  {
+    id: 2,
+    title: "HackerRank Certificate",
+    organization: "HackerRank",
+    image: certificateImages[
+      "../assets/certificates/hackerrank.png"
+    ],
+    credential: ""
+  },
+
+  {
+    id: 3,
+    title: "Certificate Name",
+    organization: "Organization Name",
+    image: certificateImages[
+      "../assets/certificates/certificate3.png"
+    ],
+    credential: ""
+  },
+
+  {
+    id: 4,
+    title: "Certificate Name",
+    organization: "Organization Name",
+    image: certificateImages[
+      "../assets/certificates/certificate4.png"
+    ],
+    credential: ""
+  }
+];
+
 function Certifications() {
+
+  // Selected Certificate
 
   const [selectedCertificate, setSelectedCertificate] =
     useState(null);
 
+  // References
+
   const dialogRef = useRef(null);
+  const scrollRef = useRef(null);
 
-  const certificatesData = [
-    {
-      id: 1,
-      title: "Java Programming",
-      organization: "Great Learning",
-      image:
-        certificateImages[
-          "../assets/certificates/java.png"
-        ],
-      credential: ""
-    },
-
-    {
-      id: 2,
-      title: "HackerRank Certificate",
-      organization: "HackerRank",
-      image:
-        certificateImages[
-          "../assets/certificates/hackerrank.png"
-        ],
-      credential: ""
-    }
-  ];
-
-  // Open certificate popup
+  // Open Certificate Popup
 
   useEffect(() => {
 
-    if (selectedCertificate && dialogRef.current) {
+    const dialog = dialogRef.current;
 
-      if (!dialogRef.current.open) {
-        dialogRef.current.showModal();
-      }
-
+    if (selectedCertificate && dialog && !dialog.open) {
+      dialog.showModal();
     }
 
   }, [selectedCertificate]);
 
-  // Close certificate popup
+  // Close Certificate Popup
 
   function closeCertificate() {
 
     dialogRef.current?.close();
     setSelectedCertificate(null);
+
+  }
+
+  // Horizontal Scroll Function
+
+  function scrollCertificates(direction) {
+
+    const container = scrollRef.current;
+
+    if (!container) return;
+
+    const card = container.querySelector(
+      ".certificate-card"
+    );
+
+    const scrollAmount = card
+      ? card.offsetWidth + 20
+      : 300;
+
+    container.scrollBy({
+      left: direction * scrollAmount,
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches ? "instant" : "smooth"
+    });
 
   }
 
@@ -87,17 +135,52 @@ function Certifications() {
             Always <span>learning.</span>
           </h2>
 
-          <p className="certifications-subtitle">
-            Certifications that reflect my commitment
-            to continuous learning and professional
-            growth.
+        </div>
+
+        {/* Certificate Navigation */}
+
+        <div className="certificate-navigation">
+
+          <p className="certificate-count">
+
+            {certificatesData.length} Certifications
+
           </p>
+
+          <div className="certificate-scroll-buttons">
+
+            <button
+              type="button"
+              onClick={() => scrollCertificates(-1)}
+              aria-label="Previous certificates"
+            >
+
+              <i className="bi bi-arrow-left"></i>
+
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollCertificates(1)}
+              aria-label="Next certificates"
+            >
+
+              <i className="bi bi-arrow-right"></i>
+
+            </button>
+
+          </div>
 
         </div>
 
-        {/* Certificate Grid */}
+        {/* Horizontal Certificate Cards */}
 
-        <div className="certifications-grid">
+        <div
+          className="certificates-grid"
+          ref={scrollRef}
+          tabIndex={0}
+          aria-label="Certificate collection"
+        >
 
           {certificatesData.map((certificate) => (
 
@@ -108,14 +191,13 @@ function Certifications() {
 
               {/* Certificate Image */}
 
-              <div className="certificate-cover">
+              <div className="certificate-image">
 
                 {certificate.image ? (
 
                   <img
                     src={certificate.image}
                     alt={certificate.title}
-                    className="certificate-image"
                     loading="lazy"
                   />
 
@@ -125,71 +207,65 @@ function Certifications() {
 
                     <i className="bi bi-award"></i>
 
-                    <span>Certificate image pending</span>
+                    <p>Certificate Image</p>
 
                   </div>
 
                 )}
 
-                <span className="certificate-award">
-
-                  <i className="bi bi-patch-check"></i>
-
-                </span>
-
               </div>
 
-              {/* Certificate Content */}
+              {/* Certificate Information */}
 
               <div className="certificate-content">
 
                 <p className="certificate-organization">
+
                   {certificate.organization}
+
                 </p>
 
                 <h3 className="certificate-title">
+
                   {certificate.title}
+
                 </h3>
 
-                {/* Certificate Buttons */}
+                {/* View Certificate Button */}
 
-                <div className="certificate-actions">
+                <button
+                  type="button"
+                  className="certificate-view-btn"
+                  disabled={!certificate.image}
+                  onClick={() =>
+                    setSelectedCertificate(certificate)
+                  }
+                >
 
-                  <button
-                    type="button"
-                    className="certificate-view"
-                    disabled={!certificate.image}
-                    onClick={() =>
-                      setSelectedCertificate(certificate)
-                    }
+                  <i className="bi bi-eye"></i>
+
+                  View Certificate
+
+                </button>
+
+                {/* Credential Link */}
+
+                {certificate.credential && (
+
+                  <a
+                    href={certificate.credential}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="certificate-credential"
                   >
 
-                    <i className="bi bi-eye"></i>
-
-                    View Certificate
+                    Verify Credential
 
                     <i className="bi bi-arrow-up-right"></i>
 
-                  </button>
+                  </a>
 
-                  {certificate.credential && (
-
-                    <a
-                      href={certificate.credential}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="certificate-link"
-                    >
-
-                      <i className="bi bi-link-45deg"></i>
-
-                      View Credential
-
-                    </a>
-
-                  )}
-
-                </div>
+                )}
 
               </div>
 
@@ -199,59 +275,65 @@ function Certifications() {
 
         </div>
 
-      </div>
+        {/* Scroll Information */}
 
-      {/* Certificate Preview Popup */}
+        <p className="certificate-scroll-hint">
 
-      <dialog
-        ref={dialogRef}
-        className="certificate-modal"
-        aria-labelledby="certificate-modal-title"
-        onClose={() => setSelectedCertificate(null)}
-        onClick={(event) => {
+          <i className="bi bi-arrow-left-right"></i>
 
-          if (event.target === event.currentTarget) {
-            closeCertificate();
-          }
+          Scroll to explore more certificates
 
-        }}
-      >
+        </p>
 
-        {selectedCertificate && (
+        {/* Certificate Popup */}
 
-          <div className="certificate-modal-content">
+        <dialog
+          className="certificate-dialog"
+          ref={dialogRef}
+          onClose={() => setSelectedCertificate(null)}
+          aria-labelledby="certificate-dialog-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeCertificate();
+            }
+          }}
+        >
 
-            <div className="certificate-modal-header">
+          {selectedCertificate && (
 
-              <h3 id="certificate-modal-title">
-                {selectedCertificate.title}
-              </h3>
+            <div className="certificate-modal-content">
 
               <button
                 type="button"
-                className="certificate-close"
+                className="certificate-close-btn"
                 onClick={closeCertificate}
                 aria-label="Close certificate"
-                autoFocus
               >
 
                 <i className="bi bi-x-lg"></i>
 
               </button>
 
+              <h3 id="certificate-dialog-title">
+                {selectedCertificate.title}
+              </h3>
+
+              <p>
+                {selectedCertificate.organization}
+              </p>
+
+              <img
+                src={selectedCertificate.image}
+                alt={selectedCertificate.title}
+              />
+
             </div>
 
-            <img
-              src={selectedCertificate.image}
-              alt={selectedCertificate.title}
-              className="certificate-full-image"
-            />
+          )}
 
-          </div>
+        </dialog>
 
-        )}
-
-      </dialog>
+      </div>
 
     </section>
 

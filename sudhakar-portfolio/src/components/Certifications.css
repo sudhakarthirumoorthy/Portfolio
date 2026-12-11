@@ -7,30 +7,104 @@
     padding: 80px 0;
 }
 
-.certifications-subtitle {
-    max-width: 650px;
-    color: #666666;
-    font-size: 15px;
-    line-height: 1.8;
-    margin-top: 12px;
+
+/* ==============================
+   CERTIFICATE NAVIGATION
+============================== */
+
+.certificate-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1200px;
+    margin: 0 auto 10px;
+}
+
+.certificate-count {
+    color: #777777;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.certificate-scroll-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.certificate-scroll-buttons button {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffffff;
+    color: #111111;
+
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.certificate-scroll-buttons button:hover {
+    background-color: #ff321c;
+    color: #ffffff;
+    border-color: #ff321c;
 }
 
 
 /* ==============================
-   CERTIFICATE GRID
+   HORIZONTAL CERTIFICATE LAYOUT
 ============================== */
 
-.certifications-grid {
-    display: grid;
+.certificates-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
 
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 280px), 320px));
+    gap: 20px;
 
-    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
 
-    gap: 22px;
-    max-width: 1020px;
     margin: 0 auto;
+
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5px;
+
+    padding: 15px 5px 25px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #ff321c #e5e5e5;
+}
+
+
+/* ==============================
+   HORIZONTAL SCROLLBAR
+============================== */
+
+.certificates-grid::-webkit-scrollbar {
+    height: 6px;
+}
+
+.certificates-grid::-webkit-scrollbar-track {
+    background-color: #e5e5e5;
+    border-radius: 10px;
+}
+
+.certificates-grid::-webkit-scrollbar-thumb {
+    background-color: #ff321c;
+    border-radius: 10px;
 }
 
 
@@ -44,17 +118,22 @@
     display: flex;
     flex-direction: column;
 
+    flex: 0 0 calc((100% - 60px) / 4);
+
+    min-width: 230px;
+
     background-color: #ffffff;
 
     border: 1px solid #e5e5e5;
-    border-radius: 15px;
+    border-radius: 14px;
 
     overflow: hidden;
 
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+    scroll-snap-align: start;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+
+    transition: all 0.3s ease;
 }
 
 .certificate-card:hover {
@@ -62,42 +141,67 @@
 
     border-color: #ff321c;
 
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 
 /* ==============================
-   CERTIFICATE COVER
+   CERTIFICATE TOP ANIMATION
 ============================== */
 
-.certificate-cover {
-    position: relative;
+.certificate-card::before {
+    content: "";
 
-    width: 100%;
-    aspect-ratio: 4 / 3;
+    position: absolute;
 
-    padding: 15px;
+    top: 0;
+    left: 0;
 
-    background-color: #eeeeee;
+    width: 0;
+    height: 3px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background-color: #ff321c;
 
-    overflow: hidden;
+    z-index: 2;
+
+    transition: width 0.4s ease;
 }
+
+.certificate-card:hover::before {
+    width: 100%;
+}
+
+
+/* ==============================
+   CERTIFICATE IMAGE
+============================== */
 
 .certificate-image {
     width: 100%;
+    aspect-ratio: 4 / 3;
+
+    background-color: #f8f8f8;
+
+    padding: 12px;
+
+    overflow: hidden;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.certificate-image img {
+    width: 100%;
     height: 100%;
+
+    display: block;
 
     object-fit: contain;
 
     transition: transform 0.4s ease;
 }
 
-.certificate-card:hover .certificate-image {
-    transform: scale(1.04);
+.certificate-card:hover .certificate-image img {
+    transform: scale(1.05);
 }
 
 
@@ -106,62 +210,27 @@
 ============================== */
 
 .certificate-placeholder {
+    width: 100%;
+    height: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    gap: 12px;
+    gap: 10px;
 
-    width: 100%;
-    height: 100%;
-
-    background-color: #ffffff;
-
-    border: 1px dashed #cccccc;
-    border-radius: 8px;
+    color: #999999;
 }
 
 .certificate-placeholder i {
-    font-size: 45px;
     color: #ff321c;
+    font-size: 45px;
 }
 
-.certificate-placeholder span {
+.certificate-placeholder p {
     font-size: 12px;
-    color: #777777;
-}
-
-
-/* ==============================
-   CERTIFICATE AWARD ICON
-============================== */
-
-.certificate-award {
-    position: absolute;
-
-    top: 10px;
-    right: 10px;
-
-    width: 34px;
-    height: 34px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: #111111;
-    color: #ffffff;
-
-    border-radius: 50%;
-
-    font-size: 17px;
-
-    transition: background-color 0.3s ease;
-}
-
-.certificate-card:hover .certificate-award {
-    background-color: #ff321c;
+    margin: 0;
 }
 
 
@@ -170,18 +239,21 @@
 ============================== */
 
 .certificate-content {
-    padding: 18px;
-
     display: flex;
     flex-direction: column;
     flex: 1;
+
+    padding: 18px;
 }
 
 .certificate-organization {
     color: #ff321c;
 
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
 
     margin-bottom: 8px;
 }
@@ -189,30 +261,19 @@
 .certificate-title {
     color: #111111;
 
-    font-size: 19px;
+    font-size: 17px;
     font-weight: 800;
-    line-height: 1.4;
+    line-height: 1.5;
 
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 
 /* ==============================
-   CERTIFICATE ACTIONS
+   VIEW CERTIFICATE BUTTON
 ============================== */
 
-.certificate-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-
-    margin-top: auto;
-    padding-top: 15px;
-
-    border-top: 1px solid #eeeeee;
-}
-
-.certificate-view {
+.certificate-view-btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -220,61 +281,81 @@
     gap: 8px;
 
     width: 100%;
-    padding: 10px 12px;
+
+    margin-top: auto;
+    padding: 11px 10px;
 
     background-color: #111111;
     color: #ffffff;
 
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
 
     font-size: 12px;
     font-weight: 600;
 
     cursor: pointer;
 
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
-.certificate-view:hover:not(:disabled) {
+.certificate-view-btn:not(:disabled):hover {
     background-color: #ff321c;
 }
 
-.certificate-view:disabled {
+.certificate-view-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-.certificate-link {
+
+/* ==============================
+   CREDENTIAL LINK
+============================== */
+
+.certificate-credential {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    gap: 7px;
-    padding: 9px;
+    gap: 6px;
 
-    color: #111111;
+    color: #ff321c;
 
-    border: 1px solid #dddddd;
-    border-radius: 7px;
-
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
+
     text-decoration: none;
 
-    transition: all 0.3s ease;
+    margin-top: 12px;
 }
 
-.certificate-link:hover {
+.certificate-credential:hover {
+    color: #111111;
+}
+
+
+/* ==============================
+   SCROLL INFORMATION
+============================== */
+
+.certificate-scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    color: #888888;
+
+    font-size: 12px;
+
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+.certificate-scroll-hint i {
     color: #ff321c;
-    border-color: #ff321c;
-}
-
-.certificate-view:focus-visible,
-.certificate-link:focus-visible,
-.certificate-close:focus-visible {
-    outline: 2px solid #ff321c;
-    outline-offset: 3px;
 }
 
 
@@ -282,60 +363,79 @@
    CERTIFICATE POPUP
 ============================== */
 
-.certificate-modal {
-    width: min(900px, 92vw);
+.certificate-dialog {
+    width: 90%;
+    max-width: 850px;
     max-height: 90vh;
 
     margin: auto;
     padding: 0;
 
+    border: none;
+    border-radius: 18px;
+
     background-color: #ffffff;
 
-    border: none;
-    border-radius: 15px;
+    overflow-y: auto;
 
-    overflow: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
-.certificate-modal::backdrop {
+.certificate-dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.8);
-
     backdrop-filter: blur(5px);
 }
 
 .certificate-modal-content {
-    padding: 20px;
+    position: relative;
+    padding: 30px;
 }
 
-
-/* Popup Header */
-
-.certificate-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-    margin-bottom: 18px;
-}
-
-.certificate-modal-header h3 {
+.certificate-modal-content h3 {
     color: #111111;
 
-    font-size: 20px;
+    font-size: 23px;
     font-weight: 800;
 
-    margin: 0;
+    padding-right: 45px;
+
+    margin-bottom: 8px;
+}
+
+.certificate-modal-content p {
+    color: #ff321c;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 20px;
+}
+
+.certificate-modal-content img {
+    width: 100%;
+    max-height: 65vh;
+
+    display: block;
+
+    object-fit: contain;
+
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
 }
 
 
-/* Close Button */
+/* ==============================
+   CLOSE POPUP BUTTON
+============================== */
 
-.certificate-close {
-    width: 36px;
-    height: 36px;
+.certificate-close-btn {
+    position: absolute;
 
-    flex-shrink: 0;
+    top: 15px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
 
     display: flex;
     align-items: center;
@@ -345,29 +445,27 @@
     color: #ffffff;
 
     border: none;
-    border-radius: 50%;
+    border-radius: 8px;
 
     cursor: pointer;
 
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
-.certificate-close:hover {
+.certificate-close-btn:hover {
     background-color: #ff321c;
 }
 
 
-/* Full Certificate Image */
+/* ==============================
+   KEYBOARD ACCESSIBILITY
+============================== */
 
-.certificate-full-image {
-    display: block;
-
-    width: 100%;
-    max-height: 72vh;
-
-    object-fit: contain;
-
-    border-radius: 8px;
+.certifications-section button:focus-visible,
+.certifications-section a:focus-visible,
+.certificates-grid:focus-visible {
+    outline: 2px solid #ff321c;
+    outline-offset: 3px;
 }
 
 
@@ -381,8 +479,8 @@
         padding: 60px 0;
     }
 
-    .certifications-grid {
-        gap: 18px;
+    .certificate-card {
+        flex: 0 0 calc((100% - 20px) / 2);
     }
 
 }
@@ -398,9 +496,9 @@
         padding: 45px 0;
     }
 
-    .certifications-grid {
-        grid-template-columns: minmax(0, 300px);
-        gap: 15px;
+    .certificate-card {
+        flex: 0 0 85%;
+        min-width: 0;
     }
 
     .certificate-content {
@@ -408,32 +506,43 @@
     }
 
     .certificate-title {
-        font-size: 17px;
+        font-size: 16px;
+    }
+
+    .certificate-scroll-buttons button {
+        width: 34px;
+        height: 34px;
     }
 
     .certificate-modal-content {
-        padding: 12px;
+        padding: 18px;
     }
 
-    .certificate-modal-header h3 {
-        font-size: 16px;
+    .certificate-modal-content h3 {
+        font-size: 18px;
+    }
+
+    .certificate-scroll-hint {
+        font-size: 11px;
     }
 
 }
 
 
 /* ==============================
-   ACCESSIBILITY
+   REDUCED MOTION
 ============================== */
 
 @media (prefers-reduced-motion: reduce) {
 
     .certifications-section * {
+        animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
     }
 
     .certificate-card:hover,
-    .certificate-card:hover .certificate-image {
+    .certificate-card:hover .certificate-image img {
         transform: none;
     }
 
