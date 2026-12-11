@@ -1,58 +1,89 @@
 import "./Projects.css";
 
+// Project Images
+
+import skincareImage from "../assets/skincare-ai.png";
+import glowcareImage from "../assets/glowcare.png";
+import portfolioImage from "../assets/portfolio.png";
+
 function Projects() {
 
   const projectsData = [
+
+    // Project 1
+
     {
       id: 1,
       number: "01",
       title: "Smart Facial Skincare Recommendation System",
       category: "Artificial Intelligence",
+
       description:
-        "An AI-based system that analyzes facial skin concerns and provides personalized skincare recommendations.",
+        "An AI-powered system that analyzes facial skin concerns using deep learning and provides personalized skincare recommendations.",
+
+      image: skincareImage,
+
       technologies: [
         "Python",
         "TensorFlow",
-        "Deep Learning"
+        "Deep Learning",
+        "Computer Vision"
       ],
-      icon: "bi bi-cpu",
+
       github: "",
       demo: ""
     },
+
+    // Project 2
+
     {
       id: 2,
       number: "02",
       title: "GlowCare",
       category: "Web Development",
+
       description:
-        "A responsive skincare website featuring product categories, skin types and skincare routines.",
+        "A responsive skincare website featuring skincare products, skin types, product categories and daily skincare routines.",
+
+      image: glowcareImage,
+
       technologies: [
         "HTML5",
         "CSS3"
       ],
-      icon: "bi bi-flower1",
+
       github: "",
       demo: ""
     },
+
+    // Project 3
+
     {
       id: 3,
       number: "03",
       title: "Personal Portfolio",
       category: "Frontend Development",
+
       description:
-        "A modern personal portfolio showcasing my technical skills, education and development projects.",
+        "A modern and responsive personal portfolio showcasing my technical skills, educational journey and development projects.",
+
+      image: portfolioImage,
+
       technologies: [
         "React.js",
         "Bootstrap 5",
+        "JavaScript",
         "CSS3"
       ],
-      icon: "bi bi-window",
+
       github: "",
       demo: ""
     }
+
   ];
 
   return (
+
     <section id="projects" className="projects-section">
 
       <div className="container">
@@ -78,26 +109,31 @@ function Projects() {
 
         {/* Project Cards */}
 
-        <div className="row g-4">
+        <div className="row g-4 justify-content-center">
 
           {projectsData.map((project) => (
 
             <div
-              className="col-lg-4 col-md-6"
+              className="col-12 col-md-6 col-lg-4"
               key={project.id}
             >
 
               <article className="project-card">
 
-                {/* Project Cover */}
+                {/* Project Image */}
 
                 <div className="project-cover">
+
+                  <img
+                    src={project.image}
+                    alt={`${project.title} project cover`}
+                    className="project-image"
+                    loading="lazy"
+                  />
 
                   <span className="project-number">
                     {project.number}
                   </span>
-
-                  <i className={project.icon}></i>
 
                 </div>
 
@@ -117,7 +153,7 @@ function Projects() {
                     {project.description}
                   </p>
 
-                  {/* Technology Tags */}
+                  {/* Technologies */}
 
                   <div className="project-technologies">
 
@@ -131,33 +167,47 @@ function Projects() {
 
                   </div>
 
-                  {/* Project Links */}
+                  {/* GitHub and Live Demo */}
 
-                  <div className="project-links">
+                  {(project.github || project.demo) && (
 
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i className="bi bi-github"></i>
-                        GitHub
-                      </a>
-                    )}
+                    <div className="project-links">
 
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Live Demo
-                        <i className="bi bi-arrow-up-right"></i>
-                      </a>
-                    )}
+                      {project.github && (
 
-                  </div>
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-github"
+                        >
+
+                          <i className="bi bi-github"></i>
+                          GitHub
+
+                        </a>
+
+                      )}
+
+                      {project.demo && (
+
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-demo"
+                        >
+
+                          Live Demo
+                          <i className="bi bi-arrow-up-right"></i>
+
+                        </a>
+
+                      )}
+
+                    </div>
+
+                  )}
 
                 </div>
 
@@ -172,7 +222,9 @@ function Projects() {
       </div>
 
     </section>
+
   );
+
 }
 
 export default Projects;
