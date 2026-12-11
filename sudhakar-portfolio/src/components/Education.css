@@ -1,0 +1,265 @@
+/* ==============================
+   EDUCATION SECTION
+============================== */
+
+.education-section {
+    background-color: #f5f5f5;
+    padding: 100px 0;
+}
+
+.education-subtitle {
+    font-size: 16px;
+    color: #666666;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+
+/* ==============================
+   TIMELINE CONTAINER
+============================== */
+
+.education-timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-left: 65px;
+}
+
+
+/* Vertical Timeline Line */
+
+.education-timeline::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 24px;
+
+    width: 3px;
+    background-color: #ff321c;
+    border-radius: 5px;
+}
+
+
+/* ==============================
+   TIMELINE ITEM
+============================== */
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   TIMELINE ICON
+============================== */
+
+.timeline-icon {
+    position: absolute;
+    top: 25px;
+    left: -65px;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ff321c;
+    color: #ffffff;
+
+    border: 5px solid #f5f5f5;
+    border-radius: 50%;
+
+    font-size: 20px;
+    z-index: 2;
+
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover .timeline-icon {
+    transform: scale(1.15);
+}
+
+
+/* ==============================
+   EDUCATION CARD
+============================== */
+
+.education-section .education-card {
+    background-color: #ffffff;
+
+    padding: 30px;
+    border: 1px solid #e5e5e5;
+    border-radius: 20px;
+
+    transition: all 0.3s ease;
+}
+
+.education-section .education-card:hover {
+    border-color: #ff321c;
+    transform: translateY(-5px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ==============================
+   YEAR AND STATUS
+============================== */
+
+.education-year {
+    color: #ff321c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.education-status {
+    padding: 6px 12px;
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-learning {
+    background-color: #ffe8e4;
+    color: #c52a19;
+}
+
+
+/* ==============================
+   EDUCATION CONTENT
+============================== */
+
+.education-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111111;
+
+    margin-bottom: 12px;
+}
+
+.education-institution {
+    font-size: 15px;
+    font-weight: 500;
+    color: #666666;
+
+    margin-bottom: 15px;
+}
+
+.education-institution i {
+    color: #ff321c;
+}
+
+.education-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #666666;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   SKILL TAGS
+============================== */
+
+.education-skill {
+    display: inline-block;
+
+    padding: 7px 13px;
+    background-color: #f5f5f5;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+
+    color: #333333;
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.education-skill:hover {
+    background-color: #ff321c;
+    border-color: #ff321c;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 991.98px) {
+
+    .education-section {
+        padding: 70px 0;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .education-section {
+        padding: 50px 0;
+    }
+
+    .education-timeline {
+        padding-left: 42px;
+    }
+
+    .education-timeline::before {
+        left: 16px;
+    }
+
+    .timeline-icon {
+        left: -42px;
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+        border-width: 3px;
+    }
+
+    .education-section .education-card {
+        padding: 20px 15px;
+        border-radius: 15px;
+    }
+
+    .education-title {
+        font-size: 20px;
+    }
+
+    .education-institution {
+        font-size: 13px;
+    }
+
+    .education-description {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .education-section * {
+        transition: none !important;
+    }
+
+}

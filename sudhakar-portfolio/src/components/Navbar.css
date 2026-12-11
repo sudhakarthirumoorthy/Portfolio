@@ -1,0 +1,219 @@
+/* ==============================
+   NAVBAR CONTAINER
+============================== */
+
+.portfolio-navbar {
+    width: 92%;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 12px 0;
+
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid #e5e5e5;
+    border-radius: 50px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* ==============================
+   LOGO
+============================== */
+
+.portfolio-navbar .navbar-brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    color: #111111;
+    transition: color 0.3s ease;
+}
+
+.portfolio-navbar .navbar-brand span {
+    color: #ff321c;
+}
+
+.portfolio-navbar .navbar-brand:hover {
+    color: #ff321c;
+}
+
+
+/* ==============================
+   NAVIGATION LINKS
+============================== */
+
+.portfolio-navbar .nav-link {
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333333;
+    padding: 10px 12px !important;
+    transition: color 0.3s ease;
+}
+
+.portfolio-navbar .nav-link:hover {
+    color: #ff321c;
+}
+
+
+/* ==============================
+   UNDERLINE ANIMATION
+============================== */
+
+.portfolio-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+
+    bottom: 3px;
+    left: 50%;
+
+    width: 0;
+    height: 2px;
+
+    background-color: #ff321c;
+    border-radius: 5px;
+
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.portfolio-navbar .nav-link:hover::after {
+    width: 60%;
+}
+
+
+/* ==============================
+   CONTACT BUTTON
+============================== */
+
+.portfolio-navbar .contact-btn {
+    background-color: #111111;
+    color: #ffffff;
+
+    border: 1px solid #111111;
+
+    padding: 12px 24px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.portfolio-navbar .contact-btn:hover {
+    background-color: #ff321c;
+    border-color: #ff321c;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(255, 50, 28, 0.2);
+}
+
+.contact-btn i {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.contact-btn:hover i {
+    transform: translate(2px, -2px);
+}
+
+
+/* ==============================
+   HAMBURGER BUTTON
+============================== */
+
+.portfolio-navbar .navbar-toggler {
+    font-size: 26px;
+    color: #111111;
+    padding: 5px;
+}
+
+.portfolio-navbar .navbar-toggler:focus-visible {
+    outline: 2px solid #ff321c;
+    outline-offset: 4px;
+    box-shadow: none;
+}
+
+
+/* ==============================
+   TABLET AND MOBILE
+============================== */
+
+@media (max-width: 991.98px) {
+
+    .portfolio-navbar {
+        width: 94%;
+        top: 12px;
+        margin: 12px auto;
+        border-radius: 24px;
+    }
+
+    .portfolio-navbar .navbar-brand {
+        font-size: 22px;
+    }
+
+    .portfolio-navbar .navbar-collapse {
+        padding: 20px 0 10px;
+    }
+
+    .portfolio-navbar .navbar-nav {
+        gap: 8px;
+    }
+
+    .portfolio-navbar .nav-link {
+        padding: 12px 15px !important;
+        border-radius: 10px;
+    }
+
+    .portfolio-navbar .nav-link:hover {
+        background-color: #f5f5f5;
+    }
+
+    .portfolio-navbar .nav-link::after {
+        display: none;
+    }
+
+    .portfolio-navbar .contact-btn {
+        display: block;
+        width: 100%;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+}
+
+
+/* ==============================
+   SMALL MOBILE SCREENS
+============================== */
+
+@media (max-width: 480px) {
+
+    .portfolio-navbar .navbar-brand {
+        font-size: 20px;
+    }
+
+    .portfolio-navbar {
+        padding: 8px 0;
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-navbar,
+    .portfolio-navbar * {
+        transition: none !important;
+    }
+
+}
