@@ -10,7 +10,7 @@ function Footer() {
 
   // Your Email Address
 
-  const email = "YOUR_EMAIL@example.com";
+  const email = "sudhakarthirumoorthy4@gmail.com";
 
   // Quick Navigation Links
 
@@ -238,4 +238,4 @@ function Footer() {
 
 }
 
-export default Footer;  
+export default Footer;
