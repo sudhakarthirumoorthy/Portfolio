@@ -112,7 +112,7 @@ function Experience() {
                 </div>
 
                 <span className="experience-number">
-                  {experience.number}
+                 {String(experience.id).padStart(2, "0")}
                 </span>
 
               </div>
