@@ -81,7 +81,7 @@ function Contact() {
 
     event.preventDefault();
 
-    if (email === "YOUR_EMAIL@example.com") {
+    if (email === "sudhakarthirumoorthy4@gmail.com") {
       setStatus("Please configure your contact email first.");
       return;
     }
