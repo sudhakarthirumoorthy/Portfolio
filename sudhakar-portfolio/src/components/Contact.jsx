@@ -11,7 +11,7 @@ function Contact() {
 
   // Your Email Address
 
-  const email = "sudhakarthirumoorthy4.com";
+  const email = "sudhakarthirumoorthy4@gmail.com";
 
   // Form State
 
