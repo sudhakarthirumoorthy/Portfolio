@@ -1,10 +1,10 @@
 import "./Experience.css";
 
 // Company Logos
-import tcsLogo from "../assets/logos/tcs.png";
-import kaptasLogo from "../assets/logos/kaptas.jpg";
-import samanyastraLogo from "../assets/logos/samanyastra.png";
-import thiranLogo from "../assets/logos/thiran360ai_logo.jpg";
+import tcsLogo from "../assets/Logos/tcs.png";
+import kaptasLogo from "../assets/Logos/kaptas.jpg";
+import samanyastraLogo from "../assets/Logos/samanyastra.png";
+import thiranLogo from "../assets/Logos/thiran360ai_logo.jpg";
 
 function Experience() {
 
